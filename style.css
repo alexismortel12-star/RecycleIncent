@@ -1,0 +1,471 @@
+/* --- Color & Theme Variables --- */
+:root {
+    --bg-gradient-start: #f1f8ed;
+    --bg-gradient-end: #fffaec;
+    --main-card-bg: rgba(255, 255, 255, 0.95);
+    --main-card-border: rgba(165, 220, 168, 0.4);
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --accent-green-dark: #3a6136;
+    --accent-green-light: #527c52;
+    --accent-yellow: #ffcc66;
+    --accent-light-green-fields: #a5dca8;
+    --accent-dark-forest-green: #1f4520;
+    --red-roof: #b94a48;
+    --white: #ffffff;
+    --main-font: 'Poppins', sans-serif;
+}
+
+/* --- Reset & Base Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--main-font);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; 
+    background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* --- Full Page Illustrative Background Structure --- */
+#page-landscape {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-image: 
+        linear-gradient(to top, var(--accent-dark-forest-green) 0%, var(--accent-dark-forest-green) 15%, transparent 15%),
+        linear-gradient(to top, var(--accent-green-dark) 0%, var(--accent-green-dark) 25%, transparent 25%),
+        linear-gradient(to top, var(--accent-light-green-fields) 0%, var(--accent-light-green-fields) 40%, transparent 40%),
+        linear-gradient(to top, #dae8da 0%, #dae8da 60%, transparent 60%),
+        linear-gradient(to bottom, var(--white) 0%, var(--bg-gradient-end) 30%, transparent 100%);
+}
+
+.landscape-element {
+    position: absolute;
+    pointer-events: none;
+}
+
+/* Wind Turbines */
+#central-turbine {
+    bottom: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 200px;
+    background-color: #1a1a1a;
+    border-radius: 2px;
+}
+
+#central-turbine::before, #central-turbine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: #1a1a1a;
+    border-radius: 2px;
+}
+
+#central-turbine::after {
+    transform: translateX(-50%) rotate(120deg);
+}
+
+#far-turbines {
+    bottom: 25%;
+    left: 10%;
+    width: 300px;
+    height: 100px;
+}
+
+.far-turbine {
+    width: 2px;
+    height: 40px;
+    background-color: #1a1a1a;
+    margin-right: 20px;
+    position: relative;
+    display: inline-block;
+}
+
+.far-turbine::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 2px;
+    background-color: #1a1a1a;
+}
+
+.far-turbine:nth-child(2) { left: 40px; top: -10px; }
+.far-turbine:nth-child(3) { left: 80px; top: -15px; }
+
+/* Houses */
+#farmhouses {
+    bottom: 25%;
+    left: 50px;
+    display: flex;
+    gap: 10px;
+}
+
+.farmhouse {
+    width: 40px;
+    height: 25px;
+    background-color: var(--white);
+    border: 1px solid #333;
+    border-radius: 3px;
+    position: relative;
+}
+
+.farmhouse::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -1px;
+    width: 42px;
+    height: 10px;
+    background-color: var(--red-roof);
+    border-radius: 5px;
+    border: 1px solid #333;
+}
+
+/* Trees */
+#trees {
+    position: absolute;
+    bottom: 20%;
+    right: 50px;
+    display: flex;
+    gap: 15px;
+}
+
+.tree-evergreen {
+    width: 60px;
+    height: 150px;
+    background-color: var(--accent-dark-forest-green);
+    border-radius: 3px;
+}
+
+.tree-deciduous {
+    width: 70px;
+    height: 130px;
+    background-color: var(--accent-yellow);
+    border-radius: 10px;
+}
+
+/* Hot Air Balloon */
+#balloon {
+    position: absolute;
+    top: 100px;
+    right: 150px;
+    width: 15px;
+    height: 20px;
+    background-color: #8a2be2;
+    border-radius: 50%;
+    opacity: 0.7;
+}
+
+#balloon::before {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    background-color: #333;
+    border-radius: 50%;
+}
+
+/* --- Semi-transparent Application Card --- */
+#app-card {
+    width: 90%;
+    max-width: 1100px;
+    height: 85vh;
+    min-height: 600px;
+    background-color: var(--main-card-bg);
+    border: 1px solid var(--main-card-border);
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    padding: 40px 50px;
+    position: relative;
+    backdrop-filter: blur(8px);
+}
+
+/* --- Header Styles --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--accent-green-dark);
+    letter-spacing: -0.5px;
+}
+
+nav .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+nav .nav-links a {
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav .nav-links a:hover {
+    color: var(--accent-green-light);
+}
+
+.btn-header {
+    background-color: var(--accent-green-dark);
+    color: var(--white);
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-header:hover {
+    background-color: var(--accent-green-light);
+    transform: translateY(-2px);
+}
+
+/* --- Main Content Area --- */
+#content-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+#sub-title {
+    font-size: 15px;
+    color: var(--accent-green-light);
+    margin-bottom: 15px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#main-title {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 40px;
+    line-height: 1.2;
+}
+
+/* Decorative Arrow */
+#decorative-arrow {
+    position: absolute;
+    top: 25%;
+    right: 25%;
+    width: 60px;
+    height: 40px;
+    border-radius: 50%;
+    transform: rotate(15deg);
+    border: 3px dashed var(--accent-yellow);
+    border-bottom: none;
+    border-left: none;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+#decorative-arrow::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    right: -12px;
+    width: 0;
+    height: 0;
+    border-left: 12px solid var(--accent-yellow);
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    transform: rotate(45deg);
+}
+
+/* --- Login Form Area --- */
+#login-area {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#login-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background-color: var(--white);
+    padding: 35px;
+    border-radius: 12px;
+    border: 1px solid var(--main-card-border);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+}
+
+#login-form label {
+    text-align: left;
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-bottom: -5px;
+}
+
+#login-form input {
+    padding: 14px 16px;
+    border: 1px solid #dae8da;
+    background-color: #f9fdf9;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: var(--main-font);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+#login-form input:focus {
+    outline: none;
+    border-color: var(--accent-green-light);
+    background-color: var(--white);
+    box-shadow: 0 0 0 3px rgba(82, 124, 82, 0.1);
+}
+
+#login-form input::placeholder {
+    color: #b0c4b0;
+}
+
+/* Buttons */
+.btn-action {
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-top: 10px;
+}
+
+#btn-login {
+    background-color: var(--accent-green-dark);
+    color: var(--white);
+}
+
+#btn-login:hover {
+    background-color: var(--accent-green-light);
+    transform: translateY(-2px);
+}
+
+#btn-secondary {
+    background-color: transparent;
+    color: var(--accent-green-dark);
+    border: 2px solid #dae8da; 
+    margin-top: 20px;
+}
+
+#btn-secondary:hover {
+    border-color: var(--accent-green-light);
+    color: var(--accent-green-light);
+}
+
+/* --- Post-Login Area (Hidden by default) --- */
+#logged-in-area {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--white);
+    padding: 50px;
+    border-radius: 16px;
+    border: 1px solid var(--main-card-border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 500px;
+}
+
+.welcome-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.points-label {
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-bottom: 25px;
+}
+
+.points-box {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 35px;
+    background-color: #f4fbf4;
+    padding: 20px 40px;
+    border-radius: 12px;
+    border: 2px dashed var(--accent-light-green-fields);
+}
+
+.points-value {
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--accent-green-dark);
+    line-height: 1;
+}
+
+.points-pts {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--accent-green-light);
+}
+
+#btn-logout {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 1px solid #ddd;
+    width: auto;
+    padding: 10px 24px;
+}
+
+#btn-logout:hover {
+    background-color: #f5f5f5;
+    color: var(--red-roof);
+    border-color: var(--red-roof);
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecycleIncent Pro - Sustainable Energy Portal</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Link to your external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="page-landscape">
+        <div class="landscape-element farmhouse" style="bottom: 25%; left: 50px;"></div>
+        <div class="landscape-element farmhouse" style="bottom: 25%; left: 100px;"></div>
+        <div class="landscape-element farmhouse" style="bottom: 25%; left: 150px;"></div>
+        
+        <div id="trees">
+            <div class="landscape-element tree-deciduous"></div>
+            <div class="landscape-element tree-evergreen"></div>
+        </div>
+        
+        <div id="central-turbine" class="landscape-element"></div>
+        
+        <div id="far-turbines" class="landscape-element">
+            <div class="far-turbine"></div>
+            <div class="far-turbine"></div>
+            <div class="far-turbine"></div>
+        </div>
+
+        <div id="balloon" class="landscape-element"></div>
+    </div>
+
+    <div id="app-card">
+        
+        <header>
+            <div class="logo">RecycleIncent Pro</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#">Recycle</a></li>
+                    <li><a href="#">Redeem</a></li>
+                    <li><a href="#">Environment</a></li>
+                    <li><a href="#">Earth</a></li>
+                </ul>
+            </nav>
+            <button class="btn-header">Get Started</button>
+        </header>
+
+        <div id="content-area">
+            <p id="sub-title">Discover Green Solutions for a bright future.</p>
+            <div id="decorative-arrow"></div>
+            <h1 id="main-title">RecycleIncent Pro</h1>
+
+            <div id="login-area">
+                <h2 id="login-title">Account Access</h2>
+                
+                <form id="login-form">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="e.g., ENGR. RIZANDY ARROYO" required>
+                    
+                    <label for="password">Password (RFID UID)</label>
+                    <input type="password" id="password" name="password" placeholder="e.g., 627D9151" required>
+                    
+                    <button type="submit" id="btn-login" class="btn-action">Log In</button>
+                </form>
+                
+                <button id="btn-secondary" class="btn-action">Return to Portal</button>
+            </div>
+
+            <div id="logged-in-area">
+                <h2 class="welcome-title">Welcome, <span id="user-name-display">[Name]</span></h2>
+                <p class="points-label">Your RecycleIncent points balance:</p>
+                <div class="points-box">
+                    <span class="points-value" id="user-points-display">[0]</span>
+                    <span class="points-pts">Pts</span>
+                </div>
+                <button id="btn-logout" class="btn-action btn-header">Log Out</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Link to your external JavaScript file (Loaded as a Module) -->
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>
